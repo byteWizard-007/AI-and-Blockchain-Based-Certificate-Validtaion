@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5 pt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 text-center mb-5" data-aos="fade-down">
+            <div class="badge bg-primary rounded-pill mb-3 px-3 py-2">
+                <i class="fa-solid fa-magnifying-glass text-white"></i> Public Verification Portal
+            </div>
+            <h2 class="fw-bold">Validate Certificate Authenticity</h2>
+            <p class="text-muted">Enter the student's Register Number below to query our Blockchain nodes.</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8" data-aos="zoom-in">
+            <div class="card glass-card p-5 border-0 shadow rounded-4 text-center text-lg-start">
+
+                <form action="{{ url_for('verify') }}" method="POST" class="show-loader">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-muted text-uppercase small"><i
+                                class="fa-solid fa-address-card me-2"></i> Enter Register Number</label>
+                        <div class="input-group input-group-lg shadow-sm rounded-pill overflow-hidden border">
+                            <input type="text" class="form-control border-0 px-4 bg-light" name="register_number"
+                                required placeholder="e.g. 15BCE0001">
+                            <button class="btn btn-primary px-4 fw-bold" type="submit">Verify Now</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="mt-4 text-center">
+                    <p class="small text-muted mb-2">Want to test completely unknown certificates without ledger query?
+                    </p>
+                    <a href="{{ url_for('ai_analysis_page') }}"
+                        class="btn btn-sm btn-outline-primary rounded-pill px-3"><i class="fa-solid fa-robot"></i> Use
+                        Raw AI Tool</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

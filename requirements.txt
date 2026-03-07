@@ -1,0 +1,11 @@
+Flask
+Werkzeug
+pytesseract
+Pillow
+scikit-learn
+opencv-python-headless
+reportlab
+qrcode
+scipy
+Flask-Mail
+Flask-Limiter
